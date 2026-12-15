@@ -1,8 +1,10 @@
-const { GemeenteNijmegenCdkApp } = require('@gemeentenijmegen/projen-project-type');
+import { GemeenteNijmegenCdkApp } from '@gemeentenijmegen/projen-project-type';
+
 const project = new GemeenteNijmegenCdkApp({
   name: 'webformulieren-submissionstorage',
   cdkVersion: '2.1.0',
   defaultReleaseBranch: 'main',
+  projenrcTs: true,
   devDeps: [
     '@aws-sdk/client-secrets-manager',
     '@types/sns-validator',
@@ -14,7 +16,6 @@ const project = new GemeenteNijmegenCdkApp({
   ],
   deps: [
     '@gemeentenijmegen/projen-project-type',
-    '@gemeentenijmegen/aws-constructs',
     '@gemeentenijmegen/dnssec-record',
     '@gemeentenijmegen/utils',
     '@gemeentenijmegen/apigateway-http',
@@ -33,7 +34,6 @@ const project = new GemeenteNijmegenCdkApp({
     'jose', // 🌮
     'jsonwebtoken',
     'xlsx@0.18.5',
-    'ts-node',
     'proj4',
   ],
   jestOptions: {
@@ -58,8 +58,5 @@ const project = new GemeenteNijmegenCdkApp({
       isolatedModules: true,
     },
   },
-  // deps: [],                /* Runtime dependencies of this module. */
-  // description: undefined,  /* The description is just a string that helps people understand the purpose of the package. */
-  // packageName: undefined,  /* The "name" in package.json. */
 });
 project.synth();
